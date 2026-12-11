@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0D0D10;
+  --color-surface: #18181E;
+  --color-border: #292930;
+
+  --color-primary: #FF1493;
+  --color-primary-light: #FF75BE;
+
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #9CA3AF;
+
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+}
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #F5F5F5;
+  background-color: #0D0D10;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: #FF1493;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292930;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF1493;
+}
+
+@layer components {
+  .auth-label {
+    @apply mb-2 block text-sm font-medium text-text-primary;
+  }
+
+  .auth-input-wrapper {
+    @apply flex items-center gap-3 rounded-xl
+           border border-border bg-surface px-4
+           text-text-secondary transition-colors
+           focus-within:border-primary;
+  }
+
+  .auth-input-wrapper input {
+    @apply min-w-0 flex-1 bg-transparent py-4
+           text-sm text-text-primary outline-none
+           placeholder:text-text-secondary/60;
+  }
+
+  .auth-input-wrapper > svg {
+    @apply shrink-0;
+  }
+}
+
+@layer components {
+  .form-label {
+    @apply mb-2 block text-sm font-medium text-text-primary;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl border border-border
+           bg-background px-4 py-3 text-sm
+           text-text-primary outline-none transition-colors
+           focus:border-primary
+           placeholder:text-text-secondary/60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl bg-primary px-5 py-3
+           text-sm font-semibold text-white
+           transition-colors hover:bg-primary-light
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl border border-border bg-background
+           px-5 py-3 text-sm font-semibold
+           text-text-secondary transition-colors
+           hover:text-white disabled:opacity-50;
+  }
+}

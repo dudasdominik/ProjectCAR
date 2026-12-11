@@ -1,0 +1,6 @@
+@ProjectCAR.API_HostAddress = http://localhost:5078
+
+GET {{ProjectCAR.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

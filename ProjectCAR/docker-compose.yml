@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: projectcar-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: projectcar
+      POSTGRES_USER: projectcar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - projectcar_pgdata:/var/lib/postgresql/data
+
+volumes:
+  projectcar_pgdata:

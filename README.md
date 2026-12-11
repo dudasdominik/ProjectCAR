@@ -1,6 +1,6 @@
 # 🏎️ ProjectCAR
 
-**Építsd meg. Éld át.**
+**Autóépítési projektek egyetlen felületen.**
 
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react)
@@ -101,7 +101,7 @@ A teljes API-dokumentáció a backend fejlesztői környezetében a `/swagger` �
 
 ### 1. Adatbázis indítása
 
-A `docker-compose.yml` mappájában hozz létre egy `.env` fájlt:
+A `docker-compose.yml` fájlt tartalmazó mappában egy `.env` fájl létrehozása szükséges:
 
 ```env
 POSTGRES_PASSWORD=your_local_password
@@ -113,7 +113,7 @@ docker compose up -d
 
 ### 2. Backend konfigurálása
 
-Lépj a `ProjectCAR.API` projektmappába, majd állítsd be a fejlesztői titkokat:
+A fejlesztői titkok beállítása a `ProjectCAR.API` projektmappában történik:
 
 ```bash
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=projectcar;Username=projectcar;Password=your_local_password"
@@ -123,7 +123,7 @@ dotnet user-secrets set "Jwt:Audience" "ProjectCAR.Client"
 dotnet user-secrets set "Jwt:ExpirationInMinutes" "60"
 ```
 
-A JWT-kulcshoz használj saját, kriptográfiailag biztonságos, 64 véletlenszerű bájtból előállított Base64 értéket. PowerShellben például:
+A JWT-kulcshoz egyedi, kriptográfiailag biztonságos, 64 véletlenszerű bájtból előállított Base64 érték használata szükséges. PowerShellben például:
 
 ```powershell
 [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(64))
@@ -135,7 +135,7 @@ Az adatbázis jelszava egyezzen a Docker konfigurációban megadott értékkel.
 dotnet restore
 ```
 
-Ha nincs helyi EF CLI eszköz konfigurálva, telepítsd a .NET 10-zel kompatibilis `dotnet-ef` 10.x verziót, vagy használd a Visual Studio Package Manager Console `Update-Database` parancsát.
+Ha nincs helyi EF CLI eszköz konfigurálva, a .NET 10-zel kompatibilis `dotnet-ef` 10.x verzió telepítése szükséges, vagy alternatívaként a Visual Studio Package Manager Console `Update-Database` parancsa használható.
 
 ```bash
 dotnet ef database update
@@ -147,19 +147,19 @@ A backend pontos HTTPS-portja a `Properties/launchSettings.json` fájlban, illet
 
 ### 3. Frontend indítása
 
-Lépj a `ProjectCAR.Client` mappába:
+A függőségek telepítése a `ProjectCAR.Client` mappában történik:
 
 ```bash
 npm install
 ```
 
-Hozz létre egy `.env` fájlt:
+A frontend projektmappájában egy `.env` fájl létrehozása szükséges:
 
 ```env
 VITE_API_URL=https://localhost:7000/api
 ```
 
-A `7000` példaport; cseréld a backend tényleges HTTPS-portjára.
+A `7000` példaport, amelyet a backend tényleges HTTPS-portjára kell cserélni.
 
 ```bash
 npm run dev
